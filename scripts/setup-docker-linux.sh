@@ -63,7 +63,7 @@ EOF
   post)
     user_name=$(id -un)
     getent group docker >/dev/null || fail 'The docker group was not created by the package installation.'
-    if ! id -nG "$user_name" | tr ' ' '\n' | grep -qx docker; then
+    if [[ " $(id -nG "$user_name") " != *' docker '* ]]; then
       sudo usermod -aG docker "$user_name"
       printf 'Log out and back in to apply docker group membership. The docker group grants root-level privileges.\n'
     fi
