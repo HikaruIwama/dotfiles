@@ -1,0 +1,31 @@
+amends "hk:/Config.pkl"
+
+local luaFiles = List("*.lua", ".luarc.json", ".stylua.toml")
+
+hooks {
+  ["pre-commit"] {
+    steps {
+      ["check-secrets"] { check = "mise run check-secrets" }
+    }
+  }
+  ["pre-push"] {
+    steps {
+      ["check-format-lua"] {
+        glob = luaFiles
+        check = "mise run check-format-lua"
+      }
+      ["lint-lua"] {
+        glob = luaFiles
+        check = "mise run lint-lua"
+      }
+      ["check-format-sh"] {
+        glob = "*.sh"
+        check = "mise run check-format-sh"
+      }
+      ["lint-sh"] {
+        glob = "*.sh"
+        check = "mise run lint-sh"
+      }
+    }
+  }
+}
