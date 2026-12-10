@@ -6,7 +6,7 @@
 "core:rust" = { version = "1.100.1", components = "rust-analyzer" }
 "aqua:astral-sh/uv" = "0.13.13"
 "aqua:cli/cli" = "2.106.1"
-"gitlab:gitlab-org/cli" = "1.136.0"
+"gitlab:gitlab-org/cli" = "1.138.0"
 "aqua:starship/starship" = "1.28.0"
 "aqua:go-task/task" = "3.55.0"
 "core:bun" = "1.4.5"
