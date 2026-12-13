@@ -16,7 +16,7 @@
 "aqua:neovim/neovim" = "0.13.0"
 "aqua:tree-sitter/tree-sitter" = "0.27.2"
 "aqua:BurntSushi/ripgrep" = "16.0.0"
-"aqua:LuaLS/lua-language-server" = "3.19.2"
+"aqua:LuaLS/lua-language-server" = "3.19.4"
 "npm:@vtsls/language-server" = "0.3.0"
 "npm:basedpyright" = "1.40.2"
 "core:go" = "1.27.5"
