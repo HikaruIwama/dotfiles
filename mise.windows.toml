@@ -2,6 +2,7 @@
 "~/.wslconfig" = "wsl/.wslconfig"
 "~/.wezterm.lua" = "wezterm/wezterm.lua"
 "~/AppData/Local/nvim" = "nvim"
+"~/AppData/Roaming/Zed/settings.json" = "zed/settings.json"
 "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1" = "powershell/Microsoft.PowerShell_profile.ps1"
 
 [bootstrap.hooks.pre-dotfiles]
