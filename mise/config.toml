@@ -14,7 +14,7 @@
 "npm:@openai/codex" = "0.177.4"
 "aqua:anthropics/claude-code" = "2.1.346"
 "aqua:neovim/neovim" = "0.13.0"
-"aqua:tree-sitter/tree-sitter" = "0.27.2"
+"aqua:tree-sitter/tree-sitter" = "0.27.3"
 "aqua:BurntSushi/ripgrep" = "16.0.0"
 "aqua:LuaLS/lua-language-server" = "3.19.4"
 "npm:@vtsls/language-server" = "0.3.0"
