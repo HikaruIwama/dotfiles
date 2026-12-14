@@ -13,7 +13,8 @@
         { "PackageIdentifier": "jdx.mise" },
         { "PackageIdentifier": "Microsoft.PowerShell" },
         { "PackageIdentifier": "StablyAI.Orca" },
-        { "PackageIdentifier": "wez.wezterm" }
+        { "PackageIdentifier": "wez.wezterm" },
+        { "PackageIdentifier": "ZedIndustries.Zed" }
       ]
     }
   ]
