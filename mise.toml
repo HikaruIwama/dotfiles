@@ -1,8 +1,8 @@
 min_version = "2026.9.5"
 
 [tools]
-"aqua:JohnnyMorganz/StyLua" = "2.6.0"
-"aqua:LuaLS/lua-language-server" = "3.19.2"
+"aqua:JohnnyMorganz/StyLua" = "2.7.0"
+"aqua:LuaLS/lua-language-server" = "3.19.4"
 "aqua:betterleaks/betterleaks" = "1.10.1"
 "aqua:jdx/hk" = "2.16.0"
 "aqua:koalaman/shellcheck" = "0.12.0"
