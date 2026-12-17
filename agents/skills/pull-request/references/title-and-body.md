@@ -1,6 +1,6 @@
 # タイトルと本文の作り方
 
-タイトル・本文は手順3で判定した言語で書く。
+タイトル・本文は手順3で判定した言語で書く。見出しもその言語に合わせる。以下のテンプレートは構成の例であり、判定した言語と異なる場合は見出しをそのまま写さず、判定した言語のテンプレートを使う。
 
 ## タイトル
 
@@ -48,7 +48,9 @@ subjectの書き方：
 
 ## デフォルト本文テンプレート
 
-リポジトリのテンプレートがない場合は、以下の構成を使う。
+リポジトリのテンプレートがない場合は、判定した言語に応じて以下の構成を使う。
+
+日本語の場合：
 
 ```markdown
 ## 概要
@@ -68,4 +70,26 @@ subjectの書き方：
 ## 補足
 
 <レビュワーに伝えたい注意点、既知の制限、関連issueなど。なければこのセクションは省略する>
+```
+
+英語の場合：
+
+```markdown
+## Summary
+
+<Purpose and background of the change in 1-3 sentences>
+
+## Changes
+
+- <Change 1>
+- <Change 2>
+
+## Test plan
+
+- <Verification performed (command or steps) and result>
+- <Verification performed (command or step) and result>
+
+## Notes
+
+<Caveats for reviewers, known limitations, related issues, etc. Omit this section if none>
 ```
