@@ -1,6 +1,6 @@
 [tools]
 "core:node" = "26.15.0"
-"npm:playwright" = "1.66.0"
+"npm:playwright" = "1.66.1"
 "aqua:pnpm/pnpm" = "12.29.0"
 "core:python" = "3.15.3"
 "core:rust" = { version = "1.100.1", components = "rust-analyzer" }
