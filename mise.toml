@@ -43,7 +43,7 @@ run = "shfmt --diff ."
 run = "shellcheck install.sh scripts/setup-docker-linux.sh"
 
 [tasks.check-secrets]
-run = "betterleaks git --pre-commit --redact --staged --verbose"
+run = "git diff --cached | betterleaks stdin --redact"
 
 [tasks.test-mjs]
 run = "node --test"
