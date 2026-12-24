@@ -12,7 +12,7 @@
 "core:bun" = "1.5.0"
 "aqua:anomalyco/opencode" = "2.6.7"
 "npm:@openai/codex" = "0.180.0"
-"aqua:anthropics/claude-code" = "2.1.357"
+"aqua:anthropics/claude-code" = "2.1.358"
 "aqua:neovim/neovim" = "0.13.0"
 "aqua:tree-sitter/tree-sitter" = "0.27.3"
 "aqua:BurntSushi/ripgrep" = "16.0.0"
