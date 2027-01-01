@@ -1,5 +1,7 @@
 import os
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -28,6 +30,32 @@ def run(text):
 
 def categories(text):
     return [h[2] for h in run(text)]
+
+
+class CommandTest(unittest.TestCase):
+    def run_check(self, text, *extra):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "input.md")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            return subprocess.run(
+                [sys.executable, "-B", check.__file__, path, *extra],
+                capture_output=True,
+                encoding="utf-8",
+            )
+
+    def test_suggestions_are_visible_without_failing(self):
+        result = self.run_check("**保存**を押す。")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("推敲候補：太字", result.stdout)
+
+    def test_spelling_violations_fail_even_with_suggestions(self):
+        for text, category in [("１件", "全角数字"), ("2026/1/2", "日付形式"), ("ログオン", "用語")]:
+            with self.subTest(category=category):
+                result = self.run_check(text + "。**保存**を押す。")
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("表記違反：" + category, result.stdout)
+                self.assertIn("推敲候補：太字", result.stdout)
 
 
 class ExistingChecksTest(unittest.TestCase):

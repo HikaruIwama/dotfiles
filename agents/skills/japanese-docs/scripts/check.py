@@ -2,8 +2,8 @@
 """日本語文書を機械的に検査し、規則違反の候補を出力する。
 
 使い方：python check.py <対象ファイル>...
-出力：<ファイル>:<行>:<列>: <分類>（<参照先>）: <ヒットした文字列>
-終了コード：0 ヒットなし、1 ヒットあり、2 ファイルを読めない
+出力：<ファイル>:<行>:<列>: <区分>：<分類>（<参照先>）: <ヒットした文字列>
+終了コード：0 表記違反なし、1 表記違反あり、2 引数不足または読み込み失敗
 """
 
 import os
@@ -70,13 +70,13 @@ CHECKS = [
     ),
     (
         "確信度",
-        "references/sentence.md 確かさは文末で一度だけ示す",
+        "references/sentence.md 推量の範囲を確かめる",
         r"に他ならない|ケースバイケース|一概には言えません",
         False,
     ),
     (
         "出典不明",
-        "references/sentence.md 誰がするのかをたどれるようにする",
+        "references/content.md 根拠に応じて言い切る範囲を決める",
         r"業界の専門家によると|調査結果が示すように",
         False,
     ),
@@ -88,32 +88,32 @@ CHECKS = [
     ),
     (
         "英語の構文",
-        "references/sentence.md 英語の構文を写さない",
+        "references/sentence.md 翻訳調の構文を見直す",
         r"重要なのは|掘り下げる|深掘りする|を示しており|を物語っている",
         False,
     ),
     (
         "対比",
-        "references/sentence.md 英語の構文を写さない",
+        "references/content.md 対比と結論",
         r"単なる[^。、]*ではなく",
         False,
     ),
     (
         "抽象語",
-        "references/sentence.md 何をするかを具体的な言葉で書く",
+        "references/vocabulary.md 動作と範囲を示す",
         r"多角的|包括的|非常に|極めて|大いに|という形|という観点から|という側面から",
         False,
     ),
     (
         "ビジネスジャーゴン",
-        "references/sentence.md 何をするかを具体的な言葉で書く",
+        "references/vocabulary.md 読み手が使う用語を選ぶ",
         r"レバレッジ|ソリューション|イノベーティブ|コミットする|アライン"
         r"|ディープダイブ|スケールする|ピボット",
         False,
     ),
     (
         "太字",
-        "SKILL.md 文書の組み立て",
+        "references/discourse.md 一覧と強調",
         r"\*\*[^*\s][^*]*\*\*|__[^_\s][^_]*__",
         False,
     ),
@@ -153,6 +153,7 @@ CHECKS.append(
 
 COMPILED = [(name, ref, re.compile(pat), raw) for name, ref, pat, raw in CHECKS]
 
+VIOLATIONS = {"全角数字", "日付形式", "用語"}
 MAX_SENTENCE_LENGTH = 100
 MAX_KANA_COMMAS = 2
 # 漢字やカタカナの後の読点は名詞の並列が多いので数えない
@@ -163,10 +164,10 @@ CONJUNCTION = re.compile(r"(さらに|また|加えて)、")
 POLITE = re.compile(r"(?:です|ます|でした|ました|ません|ましょう|でしょう|ください)[かね]?。$")
 PLAIN = re.compile(r"[るただうい]。$")
 
-ONE_THING = "references/sentence.md 一文に一つのことを書く"
-COMMA = "references/sentence.md 読点は区切りが要るところにだけ打つ"
-CONFIDENCE = "references/sentence.md 確かさは文末で一度だけ示す"
-RELATION = "references/sentence.md 前の文とのつながりを一つに決める"
+ONE_THING = "references/sentence.md 文の中心を見失わせない"
+COMMA = "references/sentence.md 読点と意味のまとまり"
+CONFIDENCE = "references/sentence.md 推量の範囲を確かめる"
+RELATION = "references/discourse.md 文と文のつながり"
 STYLE = "references/conventions.md 文体"
 
 
@@ -242,7 +243,7 @@ def line_hits(lineno, masked, line):
     return hits
 
 
-def check_file(path):
+def _findings(path):
     with open(path, encoding="utf-8") as f:
         raw = f.read().splitlines()
     lines = list(prose_lines(raw))
@@ -258,9 +259,14 @@ def check_file(path):
             hits += sentence_hits(sentence)
             all_sentences.append(sentence)
     hits += style_hits(all_sentences)
+    return sorted(hits, key=lambda h: h[:2])
+
+
+def check_file(path):
+    """指定した文書の指摘を位置順に返す。"""
     return [
         f"{path}:{lineno}:{col}: {name}（{ref}）: {text}"
-        for lineno, col, name, ref, text in sorted(hits, key=lambda h: h[:2])
+        for lineno, col, name, ref, text in _findings(path)
     ]
 
 
@@ -274,15 +280,17 @@ def main(argv):
     status = 0
     for path in argv:
         try:
-            hits = check_file(path)
+            hits = _findings(path)
         except (OSError, UnicodeDecodeError) as e:
             print(f"{path}: {e}", file=sys.stderr)
             status = 2
             continue
-        for hit in hits:
-            print(hit)
-        if hits:
-            status = max(status, 1)
+        for lineno, col, name, ref, text in hits:
+            level = "推敲候補"
+            if name in VIOLATIONS:
+                level = "表記違反"
+                status = max(status, 1)
+            print(f"{path}:{lineno}:{col}: {level}：{name}（{ref}）: {text}")
     return status
 
 
